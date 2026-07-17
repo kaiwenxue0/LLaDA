@@ -6,8 +6,9 @@ from transformers import AutoTokenizer, AutoModel
 
 def chat():
     device = 'cuda'
-    model = AutoModel.from_pretrained('GSAI-ML/LLaDA-8B-Instruct', trust_remote_code=True, torch_dtype=torch.bfloat16).to(device).eval()
-    tokenizer = AutoTokenizer.from_pretrained('GSAI-ML/LLaDA-8B-Instruct', trust_remote_code=True)
+    model_path = "/home/notebook/code/group/xuekaiwen/data/GSAI-ML/debug_20251004/LLaDA-1.5.cleaned"
+    model = AutoModel.from_pretrained(model_path, trust_remote_code=True, torch_dtype=torch.bfloat16).to(device).eval()
+    tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
 
     gen_length = 128
     steps = 128
